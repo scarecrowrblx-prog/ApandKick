@@ -1,0 +1,66 @@
+--// GUI Setup
+local ScreenGui = Instance.new("ScreenGui")
+local Main = Instance.new("Frame")
+local UIStroke = Instance.new("UIStroke")
+local UICorner = Instance.new("UICorner")
+
+local TopBtn = Instance.new("TextButton")
+local BottomBtn = Instance.new("TextButton")
+
+--// Parent
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ResetOnSpawn = false
+
+--// Main Frame
+Main.Parent = ScreenGui
+Main.Size = UDim2.new(0, 180, 0, 100)
+Main.Position = UDim2.new(0.5, -90, 0.5, -50)
+Main.BackgroundColor3 = Color3.fromRGB(20,20,20)
+Main.Active = true
+Main.Draggable = true
+
+UICorner.Parent = Main
+
+--// RGB Outline
+UIStroke.Parent = Main
+UIStroke.Thickness = 2
+
+task.spawn(function()
+    local hue = 0
+    while true do
+        hue = (hue + 0.01) % 1
+        UIStroke.Color = Color3.fromHSV(hue,1,1)
+        task.wait(0.02)
+    end
+end)
+
+--// Top Button (AP Spam)
+TopBtn.Parent = Main
+TopBtn.Size = UDim2.new(1, -10, 0, 40)
+TopBtn.Position = UDim2.new(0, 5, 0, 5)
+TopBtn.Text = "Ap Spam (Need AP)"
+TopBtn.BackgroundColor3 = Color3.fromRGB(30,30,30)
+TopBtn.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", TopBtn)
+
+--// Bottom Button (Auto Kick)
+BottomBtn.Parent = Main
+BottomBtn.Size = UDim2.new(1, -10, 0, 40)
+BottomBtn.Position = UDim2.new(0, 5, 0, 55)
+BottomBtn.Text = "Auto Kick On Steal"
+BottomBtn.BackgroundColor3 = Color3.fromRGB(30,30,30)
+BottomBtn.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", BottomBtn)
+
+--// Script URLs
+local script1 = "https://api.luarmor.net/files/v4/loaders/66d9db24d2ae4b45dd330bfd433ecbb7.lua"
+local script2 = "https://api.luarmor.net/files/v4/loaders/a68d769af01b2d98966f53a49a21e30c.lua"
+
+--// Button Functions
+TopBtn.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet(script1))()
+end)
+
+BottomBtn.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet(script2))()
+end)
